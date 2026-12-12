@@ -1,0 +1,65 @@
+// Ordo: declarations, hardware I/O, control flow, and memory.
+set $speed$ : u8 = 42
+set $cadence_speed$ : u16 = 100
+set $ticks$ : u32 = 1000
+set $total$ : u64 = 10000
+set $offset$ : i8 = -1
+set $delta$ : i16 = -42
+set $position$ : i32 = 0
+set $distance$ : i64 = 100
+set $ratio$ : f32 = 3.14
+set $precision$ : f64 = 2.71828
+set $enabled$ : bool = true
+set $disabled$ : bool = false
+set $message$ : str = "Ordo says \"hello\"\n"
+set $address$ : ptr = 0x3FF44004
+set $empty$ : ptr = null
+set $raw_pin$ : u8
+
+[fn] blink : void
+    pin_write 4 on
+    sleep 50ms
+    pin_write 4 off
+    sleep 1s
+    return
+[/fn]
+
+pin_read 4 [out]
+    $raw_pin$
+[/out]
+
+pin_read 5
+[out]
+    $raw_pin$
+[/out]
+
+[if] $enabled$ && $speed$ >= 42
+    print $message$
+[else]
+    print "Not ready // this is still a string"
+[/if]
+
+[while] $speed$ > 0
+    $speed$ = $speed$ - 1
+    sleep 100ms
+[/while]
+
+[loop] 3
+    call blink
+    sleep 10us
+[/loop]
+
+mem_read $address$ [out]
+    $ticks$
+[/out]
+mem_write $address$ 42
+memory_write 0x3FF44004 1
+
+// Arithmetic, comparisons, and boolean operators.
+set $result$ : i32 = (42 + 6 - 2) * 3 / 2 % 5
+[if] !false || ($result$ == 1 && $speed$ != 0)
+    print "match"
+[/if]
+[if] $speed$ < 100 && $speed$ <= 99 && $speed$ >= 0
+    print "in range"
+[/if]

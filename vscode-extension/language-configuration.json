@@ -1,0 +1,77 @@
+{
+  "comments": {
+    "lineComment": "//"
+  },
+  "brackets": [
+    [
+      "[",
+      "]"
+    ],
+    [
+      "(",
+      ")"
+    ]
+  ],
+  "autoClosingPairs": [
+    {
+      "open": "[",
+      "close": "]",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    },
+    {
+      "open": "(",
+      "close": ")",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    },
+    {
+      "open": "\"",
+      "close": "\"",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    },
+    {
+      "open": "$",
+      "close": "$",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "[",
+      "]"
+    ],
+    [
+      "(",
+      ")"
+    ],
+    [
+      "\"",
+      "\""
+    ],
+    [
+      "$",
+      "$"
+    ]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(?:\\[(?:if|else|loop|while|fn|out)\\](?!.*\\[/(?:if|loop|while|fn|out)\\])(?:\\s.*)?|(?:[^\"/\\n]|\"(?:\\\\.|[^\"\\\\])*\"|/(?!/))*\\[out\\](?:\\s*//.*)?)\\s*$",
+    "decreaseIndentPattern": "^\\s*\\[(?:/(?:if|loop|while|fn|out)|else)\\](?=\\s|$)"
+  },
+  "folding": {
+    "markers": {
+      "start": "^\\s*\\[(?:if|loop|while|fn|out)\\](?:\\s|$)",
+      "end": "^\\s*\\[/(?:if|loop|while|fn|out)\\](?:\\s|$)"
+    }
+  }
+}

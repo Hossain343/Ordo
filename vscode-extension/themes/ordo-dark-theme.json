@@ -1,0 +1,158 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Ordo Obsidian",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#0D0F14",
+    "editor.foreground": "#E2E8F0",
+    "editorCursor.foreground": "#38BDF8",
+    "editor.selectionBackground": "#334155",
+    "editor.inactiveSelectionBackground": "#253044",
+    "editor.lineHighlightBackground": "#141823",
+    "editorLineNumber.foreground": "#64748B",
+    "editorLineNumber.activeForeground": "#E2E8F0",
+    "editorIndentGuide.background1": "#242B3B",
+    "editorIndentGuide.activeBackground1": "#64748B",
+    "editorBracketMatch.background": "#25203B",
+    "editorBracketMatch.border": "#8B5CF6",
+    "sideBar.background": "#10131B",
+    "activityBar.background": "#0D0F14",
+    "statusBar.background": "#171C28",
+    "statusBar.foreground": "#E2E8F0",
+    "titleBar.activeBackground": "#10131B",
+    "titleBar.activeForeground": "#E2E8F0",
+    "tab.activeBackground": "#0D0F14",
+    "tab.inactiveBackground": "#141823",
+    "panel.background": "#0D0F14",
+    "terminal.background": "#0D0F14",
+    "focusBorder": "#8B5CF6",
+    "editorError.foreground": "#FB7185",
+    "editorWarning.foreground": "#FBBF24",
+    "editorInfo.foreground": "#38BDF8"
+  },
+  "tokenColors": [
+    {
+      "name": "Comments",
+      "scope": [
+        "comment"
+      ],
+      "settings": {
+        "foreground": "#64748B",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Strings",
+      "scope": [
+        "string"
+      ],
+      "settings": {
+        "foreground": "#34D399"
+      }
+    },
+    {
+      "name": "Numbers and constants",
+      "scope": [
+        "constant.numeric",
+        "constant.language"
+      ],
+      "settings": {
+        "foreground": "#FBBF24"
+      }
+    },
+    {
+      "name": "Keywords",
+      "scope": [
+        "keyword",
+        "storage"
+      ],
+      "settings": {
+        "foreground": "#A78BFA"
+      }
+    },
+    {
+      "name": "Variables",
+      "scope": [
+        "variable"
+      ],
+      "settings": {
+        "foreground": "#E2E8F0"
+      }
+    },
+    {
+      "name": "Types",
+      "scope": [
+        "storage.type"
+      ],
+      "settings": {
+        "foreground": "#2DD4BF"
+      }
+    },
+    {
+      "name": "Functions",
+      "scope": [
+        "entity.name.function",
+        "support.function"
+      ],
+      "settings": {
+        "foreground": "#00E5FF"
+      }
+    },
+    {
+      "name": "Operators",
+      "scope": [
+        "keyword.operator"
+      ],
+      "settings": {
+        "foreground": "#A78BFA"
+      }
+    },
+    {
+      "name": "Ordo blocks",
+      "scope": [
+        "keyword.control.block.ordo"
+      ],
+      "settings": {
+        "foreground": "#8B5CF6",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Ordo hardware",
+      "scope": [
+        "support.function.hardware.ordo"
+      ],
+      "settings": {
+        "foreground": "#00E5FF"
+      }
+    },
+    {
+      "name": "Ordo variables",
+      "scope": [
+        "variable.other.ordo"
+      ],
+      "settings": {
+        "foreground": "#E2E8F0"
+      }
+    },
+    {
+      "name": "Variable delimiters",
+      "scope": [
+        "punctuation.definition.variable.begin.ordo",
+        "punctuation.definition.variable.end.ordo"
+      ],
+      "settings": {
+        "foreground": "#38BDF8"
+      }
+    },
+    {
+      "name": "String escapes",
+      "scope": [
+        "constant.character.escape"
+      ],
+      "settings": {
+        "foreground": "#38BDF8"
+      }
+    }
+  ]
+}
