@@ -1,0 +1,14 @@
+// PC-safe blink: simulated GPIO; each duration is in microseconds internally.
+set $remaining$ : u8 = 3
+[while] $remaining$ > 0
+    pin_write 4 on
+    sleep 50ms
+    pin_read 4 [out]
+        set $high$ : u8
+        print $high$
+    [/out]
+    pin_write 4 off
+    sleep 50ms
+    $remaining$ = $remaining$ - 1
+[/while]
+print "blink complete"

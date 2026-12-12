@@ -1,0 +1,23 @@
+// Illustrative sensor register map, NOT an actual UWB driver or device map.
+set $range_register$ : ptr = 0x1000
+set $status_register$ : ptr = 0x1004
+set $poll$ : u8 = 0
+set $last_range$ : u32 = 0
+memory_write $range_register$ 1250
+[while] $poll$ < 3
+    mem_read $range_register$
+    [out]
+        set $last_range$ : u32
+        [if] $last_range$ > 0 && $last_range$ <= 5000
+            print $last_range$
+            mem_write $status_register$ 1
+        [else]
+            print "invalid sensor reading"
+            mem_write $status_register$ 0
+        [/if]
+    [/out]
+    memory_write $range_register$ $last_range$ + 10
+    $poll$ = $poll$ + 1
+    sleep 100us
+[/while]
+print $last_range$

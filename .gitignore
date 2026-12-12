@@ -1,3 +1,6 @@
 /target/
 /compiler/target/
 /.cache/
+
+# Python documentation tooling
+__pycache__/

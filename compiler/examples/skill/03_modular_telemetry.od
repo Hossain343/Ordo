@@ -1,0 +1,38 @@
+// Modular means functions in one file: imports/modules are not implemented.
+[fn] scale($raw$ : u32, $gain$ : u32) -> u32
+    [if] $raw$ > 1000 || $gain$ > 100
+        print "error: input out of range"
+        return 0
+    [/if]
+    return $raw$ * $gain$
+[/fn]
+[fn] over_threshold($value$ : u32) -> bool
+    return $value$ >= 80
+[/fn]
+[fn] report($value$ : u32)
+    [if] over_threshold($value$)
+        print "alert"
+    [else]
+        print "ok"
+    [/if]
+    return
+[/fn]
+set $address$ : ptr = 0x2000
+set $sample$ : u32 = 30
+set $round$ : u8 = 0
+[while] $round$ < 3
+    memory_write $address$ $sample$
+    mem_read $address$ [out]
+        set $raw$ : u32
+        call scale($raw$, 2)
+        [out]
+            set $scaled$ : u32
+            print $scaled$
+            call report($scaled$)
+        [/out]
+    [/out]
+    $sample$ = $sample$ + 15
+    $round$ = $round$ + 1
+    sleep 1ms
+[/while]
+print scale(1001, 2)

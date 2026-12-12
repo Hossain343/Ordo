@@ -2,6 +2,10 @@
 
 A zero-dependency Rust compiler and checked runtime for Ordo (`.od`), with a portable C11 backend and a VS Code language extension.
 
+## AI language reference
+
+See the comprehensive [Ordo AI Coding Skill & Language Reference](../docs/ORDO_SKILL.md) for exact grammar, types, hardware/capture semantics, anti-patterns, and three verified complete examples. [Publication details](../docs/README.md) include the matching Notion page and manual synchronization workflow.
+
 ## Build and run
 
 Run the commands below from this `compiler/` directory (`cd compiler` from the repository root).
