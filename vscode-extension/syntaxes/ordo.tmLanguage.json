@@ -13,6 +13,9 @@
       "include": "#variables"
     },
     {
+      "include": "#implicit-output"
+    },
+    {
       "include": "#blocks"
     },
     {
@@ -76,7 +79,7 @@
     },
     "keywords": {
       "name": "keyword.other.ordo",
-      "match": "\\b(?:set|print|return|call)\\b"
+      "match": "\\b(?:set|print|return|call|break|continue)\\b"
     },
     "hardware": {
       "name": "support.function.hardware.ordo",
@@ -105,6 +108,10 @@
     "punctuation": {
       "name": "punctuation.section.ordo",
       "match": "[\\[\\]()]"
+    },
+    "implicit-output": {
+      "name": "variable.language.ordo",
+      "match": "\\b_out\\b"
     }
   }
 }

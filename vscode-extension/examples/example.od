@@ -16,7 +16,7 @@ set $address$ : ptr = 0x3FF44004
 set $empty$ : ptr = null
 set $raw_pin$ : u8
 
-[fn] blink : void
+[fn] blink()
     pin_write 4 on
     sleep 50ms
     pin_write 4 off
@@ -25,12 +25,12 @@ set $raw_pin$ : u8
 [/fn]
 
 pin_read 4 [out]
-    $raw_pin$
+    $raw_pin$ = _out
 [/out]
 
 pin_read 5
 [out]
-    $raw_pin$
+    $raw_pin$ = _out
 [/out]
 
 [if] $enabled$ && $speed$ >= 42
@@ -44,13 +44,14 @@ pin_read 5
     sleep 100ms
 [/while]
 
-[loop] 3
-    call blink
+[loop]
+    call blink()
     sleep 10us
+    break
 [/loop]
 
 mem_read $address$ [out]
-    $ticks$
+    $ticks$ = _out
 [/out]
 mem_write $address$ 42
 memory_write 0x3FF44004 1

@@ -23,7 +23,7 @@ Run **Developer: Reload Window**, then open `vscode-extension/examples/example.o
 - `//` comments; escaped double-quoted strings; `$variable$` identifiers with separately colored delimiters.
 - Every primitive type: `u8/u16/u32/u64`, `i8/i16/i32/i64`, `f32/f64`, `bool`, `str`, `ptr`, `void`.
 - Control tags `[if]`, `[else]`, `[loop]`, `[while]`, `[fn]`, `[out]` and their supported closing tags. Both inline and next-line `[out]` are highlighted and indented.
-- Declaration/output keywords, hardware and memory commands, constants, hexadecimal/decimal numbers, durations (`ms`, `s`, `us`), arithmetic/comparison/logical operators.
+- Declaration/output and loop-control keywords, implicit `_out` bindings, hardware and memory commands, constants, hexadecimal/decimal numbers, durations (`ms`, `s`, `us`), arithmetic/comparison/logical operators.
 - Comment toggling, bracket matching, folding markers, auto-closing/surrounding `[]`, `()`, `""`, `$$`, and tag-aware indentation/outdent.
 
 Indentation applies when entering a new line after a tag or typing a closing tag. Square-bracket auto-closing supplies `]`, not a full closing control tag. Strings and comments suppress auto-closing. Folding markers cover standalone block tags; inline tags can also fold using VS Code's indentation folding.

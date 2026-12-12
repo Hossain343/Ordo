@@ -1,0 +1,37 @@
+name: Ordo verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust tools
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: cargo +stable fmt --check
+      - run: cargo +stable clippy --all-targets -- -D warnings
+      - run: cargo +stable test --locked
+      - run: cargo +stable test --release --locked
+      - run: cargo +stable run --locked -- run examples/telemetry_node.od
+      - name: Compile and execute generated C
+        run: |
+          cargo +stable run --locked -- emit-c examples/telemetry_node.od > "$RUNNER_TEMP/telemetry.c"
+          cc -std=c11 -Wall -Wextra -Werror -pedantic-errors -DORDO_VIRTUAL_TIME "$RUNNER_TEMP/telemetry.c" -o "$RUNNER_TEMP/telemetry"
+          "$RUNNER_TEMP/telemetry"
+  editor:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vscode-extension
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: vscode-extension/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm test

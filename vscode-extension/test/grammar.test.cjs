@@ -37,7 +37,8 @@ test('all JSON parses and manifest contributions resolve', () => {
 test('every required lexical token has the exact scope', () => {
   const groups = {
     'storage.type.primitive.ordo': 'u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 bool str ptr void',
-    'keyword.other.ordo': 'set print return call',
+    'keyword.other.ordo': 'set print return call break continue',
+    'variable.language.ordo': '_out',
     'support.function.hardware.ordo': 'pin_write pin_read sleep mem_read mem_write memory_write',
     'constant.language.ordo': 'on off true false null',
     'constant.numeric.ordo': '0x3FF44004 3.14 42 50ms 100ms 1s 10us 1.5s 1e3',
