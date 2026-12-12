@@ -1,0 +1,66 @@
+// A deterministic telemetry node. Sleep units normalize to microseconds.
+[fn] scale($reading$ : u8, $factor$ : u32) -> u32
+    // The u8 reading widens safely to the u32 factor.
+    [if] $reading$ == 0
+        return 0
+    [else]
+        return $reading$ * $factor$
+    [/if]
+[/fn]
+
+[fn] greet()
+    print "Ordo telemetry\nGPIO + memory"
+    return
+[/fn]
+
+call greet()
+set $address$ : ptr = 0x3FF44004
+set $cycles$ : u8 = 0
+set $last$ : u8 = 0
+set $ratio$ : f32 = 3.14
+set $label$ : str = "node\t\"A\"\\"
+set $enabled$ : bool = true
+pin_write 4 on
+pin_read 4 [out]
+    set $raw_pin$ : u8
+    print $raw_pin$
+    call scale($raw_pin$, 42)
+    [out]
+        set $scaled$ : u32
+        mem_write $address$ $scaled$
+    [/out]
+[/out]
+
+[while] $cycles$ < 3
+    pin_read 4
+    [out]
+        set $last$ = _out
+        [if] $enabled$ && $last$ == 1
+            print "signal high"
+        [else]
+            print "signal low"
+        [/if]
+    [/out]
+    $cycles$ = $cycles$ + 1
+    sleep 50ms
+[/while]
+
+mem_read $address$ [out]
+    set $word$ : u32
+    print $word$
+    memory_write $address$ $word$ + 1
+[/out]
+mem_read $address$
+[out]
+    print _out
+[/out]
+
+[loop]
+    pin_write 4 off
+    [if] $last$ == 1
+        break
+    [/if]
+    continue
+[/loop]
+sleep 100us
+print scale(2, 10)
