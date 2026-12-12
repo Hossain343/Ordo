@@ -7,6 +7,9 @@ permissions:
 jobs:
   rust:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: compiler
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust tools

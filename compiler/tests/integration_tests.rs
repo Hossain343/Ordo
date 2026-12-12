@@ -554,7 +554,7 @@ fn functions_read_and_mutate_global_scope_without_caller_local_capture() {
 
 #[test]
 fn editor_example_compiles_and_runs_with_the_toolchain() {
-    parity(include_str!("../vscode-extension/examples/example.od"));
+    parity(include_str!("../../vscode-extension/examples/example.od"));
 }
 
 #[test]
