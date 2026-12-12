@@ -1,0 +1,63 @@
+{
+  "name": "ordo-lang",
+  "displayName": "Ordo Language",
+  "description": "Ordo (.od) syntax highlighting, bracket-aware editing, and the Ordo Obsidian dark theme.",
+  "version": "1.0.0",
+  "publisher": "Hossain343",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes"
+  ],
+  "keywords": [
+    "ordo",
+    "od",
+    "hardware",
+    "syntax"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hossain343/Ordo.git",
+    "directory": "vscode-extension"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "ordo",
+        "aliases": [
+          "Ordo",
+          "ordo"
+        ],
+        "extensions": [
+          ".od"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ordo",
+        "scopeName": "source.ordo",
+        "path": "./syntaxes/ordo.tmLanguage.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Ordo Obsidian",
+        "uiTheme": "vs-dark",
+        "path": "./themes/ordo-dark-theme.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.7.1",
+    "vscode-textmate": "^9.3.0",
+    "vscode-oniguruma": "^2.0.1"
+  }
+}

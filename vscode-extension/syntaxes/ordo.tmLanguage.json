@@ -1,0 +1,110 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Ordo",
+  "scopeName": "source.ordo",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#blocks"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#hardware"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.line.double-slash.ordo",
+      "begin": "//",
+      "end": "$"
+    },
+    "strings": {
+      "name": "string.quoted.double.ordo",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.ordo",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "variables": {
+      "name": "variable.other.ordo",
+      "match": "(\\$)[A-Za-z_][A-Za-z0-9_]*(\\$)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.variable.begin.ordo"
+        },
+        "2": {
+          "name": "punctuation.definition.variable.end.ordo"
+        }
+      }
+    },
+    "blocks": {
+      "name": "keyword.control.block.ordo",
+      "match": "\\[(?:/?(?:if|loop|while|fn|out)|else)\\]"
+    },
+    "types": {
+      "name": "storage.type.primitive.ordo",
+      "match": "\\b(?:u(?:8|16|32|64)|i(?:8|16|32|64)|f(?:32|64)|bool|str|ptr|void)\\b"
+    },
+    "keywords": {
+      "name": "keyword.other.ordo",
+      "match": "\\b(?:set|print|return|call)\\b"
+    },
+    "hardware": {
+      "name": "support.function.hardware.ordo",
+      "match": "\\b(?:pin_write|pin_read|sleep|mem_read|mem_write|memory_write)\\b"
+    },
+    "constants": {
+      "name": "constant.language.ordo",
+      "match": "\\b(?:on|off|true|false|null)\\b"
+    },
+    "numbers": {
+      "name": "constant.numeric.ordo",
+      "match": "(?<![\\w.])(?:0[xX][0-9A-Fa-f]+|(?:[0-9]+\\.[0-9]+|[0-9]+)(?:[eE][+-]?[0-9]+)?(?:ms|us|s)?)(?![\\w.])"
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.ordo",
+          "match": "==|!=|<=|>=|&&|\\|\\||[<>+*/%!\\-]"
+        },
+        {
+          "name": "keyword.operator.assignment.ordo",
+          "match": "[:=]"
+        }
+      ]
+    },
+    "punctuation": {
+      "name": "punctuation.section.ordo",
+      "match": "[\\[\\]()]"
+    }
+  }
+}
